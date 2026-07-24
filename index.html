@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Расписание соревнований по прыжкам в воду</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="app-header no-print">
+    <h1>Расписание соревнований по прыжкам в воду</h1>
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="competition">Соревнование</button>
+      <button class="tab-btn" data-tab="schedule">Расписание</button>
+      <button class="tab-btn" data-tab="facts">Факты</button>
+      <button class="tab-btn" data-tab="settings">Настройки</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ВКЛАДКА: СОРЕВНОВАНИЕ -->
+    <section id="tab-competition" class="tab-panel active">
+      <div class="card no-print">
+        <h2>Соревнование</h2>
+        <label>Название
+          <input type="text" id="comp-name" placeholder="Например, Первенство города">
+        </label>
+      </div>
+
+      <div class="card no-print">
+        <div class="card-head">
+          <h2>Структура: дни, сессии, дорожки</h2>
+          <button id="btn-add-day" class="secondary">+ День</button>
+        </div>
+        <div id="structure-container"></div>
+      </div>
+
+      <div class="card no-print">
+        <div class="card-head">
+          <h2>Виды программы и этапы</h2>
+          <button id="btn-add-event" class="secondary">+ Вид программы</button>
+        </div>
+        <div id="events-container"></div>
+        <p class="empty" id="events-empty">Пока нет ни одного вида программы.</p>
+      </div>
+
+      <div class="card no-print">
+        <h2>Добавить элемент в расписание</h2>
+        <div class="form-grid">
+          <label>Тип
+            <select id="item-type">
+              <option value="stage">Этап вида программы</option>
+              <option value="warmup">Разминка</option>
+              <option value="activity">Мероприятие</option>
+            </select>
+          </label>
+          <label>Сессия
+            <select id="item-session"></select>
+          </label>
+          <label>Дорожка
+            <select id="item-lane"></select>
+          </label>
+          <label id="wrap-item-event">Вид программы
+            <select id="item-event"></select>
+          </label>
+          <label id="wrap-item-stage">Этап
+            <select id="item-stage"></select>
+          </label>
+          <label id="wrap-item-activity" style="display:none">Название мероприятия
+            <input type="text" id="item-title" list="activity-presets" placeholder="Совещание, мастер-класс…">
+            <datalist id="activity-presets"></datalist>
+          </label>
+          <label id="wrap-item-duration" style="display:none">Длительность, мин
+            <input type="number" id="item-duration" min="0" step="1">
+          </label>
+        </div>
+        <div class="form-actions">
+          <span id="item-preview" class="preview"></span>
+          <button id="btn-add-item" class="primary">Добавить в расписание</button>
+        </div>
+        <p id="item-hint" class="hint"></p>
+      </div>
+
+      <div class="card no-print">
+        <h2>Элементы расписания</h2>
+        <div id="items-container"></div>
+        <p class="empty" id="items-empty">Пока нет ни одного элемента.</p>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА: РАСПИСАНИЕ -->
+    <section id="tab-schedule" class="tab-panel">
+      <div class="card no-print">
+        <div class="card-head">
+          <h2>Расписание</h2>
+          <div class="form-actions">
+            <button id="btn-print" class="secondary">Печать / PDF</button>
+            <button id="btn-export" class="secondary">Экспорт JSON</button>
+            <label class="file-import secondary">Импорт JSON
+              <input type="file" id="import-file" accept="application/json" hidden>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="print-area">
+        <h2 id="schedule-title" class="print-title">Расписание соревнования</h2>
+        <div id="schedule-container"></div>
+        <p id="schedule-empty" class="empty">Нет элементов для расписания.</p>
+        <div id="schedule-legend" class="legend"></div>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА: ФАКТЫ -->
+    <section id="tab-facts" class="tab-panel">
+      <div class="card no-print">
+        <h2>Добавить факт (прошедший старт)</h2>
+        <div class="form-grid">
+          <label>Дата
+            <input type="date" id="fact-date">
+          </label>
+          <label>Дисциплина
+            <select id="fact-discipline"></select>
+          </label>
+          <label>Категория
+            <select id="fact-category"></select>
+          </label>
+          <label>Раундов
+            <input type="number" id="fact-rounds" min="1" value="6">
+          </label>
+          <label>Участников
+            <input type="number" id="fact-participants" min="1" value="10">
+          </label>
+          <label>Факт. время прыжковой части, мин
+            <input type="number" id="fact-diving-min" min="0" step="1" value="30">
+          </label>
+        </div>
+        <div class="form-actions">
+          <span id="fact-preview" class="preview"></span>
+          <button id="btn-add-fact" class="primary">Добавить факт</button>
+        </div>
+      </div>
+
+      <div class="card no-print">
+        <h2>Наблюдаемое среднее время прыжка</h2>
+        <table class="data-table">
+          <thead>
+            <tr><th>Дисциплина</th><th>В настройках, сек</th><th>По факту, сек</th><th>Проб</th><th></th></tr>
+          </thead>
+          <tbody id="observed-tbody"></tbody>
+        </table>
+        <p class="hint">«Применить» записывает наблюдаемое среднее в настройки времени прыжка.</p>
+      </div>
+
+      <div class="card no-print">
+        <h2>История фактов</h2>
+        <table class="data-table">
+          <thead>
+            <tr><th>Дата</th><th>Дисциплина</th><th>Категория</th><th>Раунды×Участники</th><th>Факт, мин</th><th>Сред./прыжок</th><th></th></tr>
+          </thead>
+          <tbody id="history-tbody"></tbody>
+        </table>
+        <p class="empty" id="history-empty">История пуста.</p>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА: НАСТРОЙКИ -->
+    <section id="tab-settings" class="tab-panel">
+      <div class="card no-print">
+        <h2>Разминка и сессия</h2>
+        <div class="form-grid">
+          <label>Разминка по умолчанию, мин
+            <input type="number" id="set-warmup-default" min="0" step="1">
+          </label>
+          <label>Мин. разминка (авто-подгонка), мин
+            <input type="number" id="set-warmup-min" min="0" step="1">
+          </label>
+          <label>Макс. разминка (авто-подгонка), мин
+            <input type="number" id="set-warmup-max" min="0" step="1">
+          </label>
+          <label>Длительность мероприятия по умолчанию, мин
+            <input type="number" id="set-activity-duration" min="0" step="1">
+          </label>
+          <label>Начало сессии по умолчанию
+            <input type="time" id="set-session-start">
+          </label>
+        </div>
+      </div>
+
+      <div class="card no-print">
+        <h2>Среднее время прыжка по дисциплинам, сек</h2>
+        <table class="data-table">
+          <thead>
+            <tr><th>Дисциплина</th><th>Среднее время прыжка, сек</th></tr>
+          </thead>
+          <tbody id="settings-dive-tbody"></tbody>
+        </table>
+        <div class="form-actions">
+          <button id="btn-reset-settings" class="danger">Сбросить к значениям по умолчанию</button>
+        </div>
+        <p class="hint">Изменения сохраняются автоматически.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/schedule.js"></script>
+  <script src="js/model.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
