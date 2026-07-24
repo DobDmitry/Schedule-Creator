@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Расписание соревнований по прыжкам в воду</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header no-print">
+    <h1>🤽 Создание расписания соревнований по прыжкам в воду</h1>
+    <p class="subtitle">Введите виды программы и параметры сессий — расписание с временем рассчитается автоматически.</p>
+  </header>
+
+  <main class="layout">
+    <!-- ЛЕВАЯ КОЛОНКА: ВВОД ДАННЫХ -->
+    <section class="panel no-print" id="editor">
+      <!-- Метаданные соревнования -->
+      <div class="card">
+        <h2>Соревнование</h2>
+        <div class="grid-2">
+          <label>Название
+            <input type="text" id="meta-name" placeholder="Первенство России по прыжкам в воду">
+          </label>
+          <label>Организатор
+            <input type="text" id="meta-organizer" placeholder="ФПВР">
+          </label>
+          <label>Город
+            <input type="text" id="meta-city" placeholder="Казань">
+          </label>
+          <label>Место проведения
+            <input type="text" id="meta-venue" placeholder="Дворец водных видов спорта">
+          </label>
+        </div>
+      </div>
+
+      <!-- Параметры расчёта времени -->
+      <div class="card">
+        <h2>Параметры расчёта времени</h2>
+        <div class="grid-2">
+          <label>Минут на один прыжок (старт)
+            <input type="number" id="param-perStart" min="0.5" step="0.1" value="1.5">
+          </label>
+          <label>Разминка перед сессией, мин
+            <input type="number" id="param-warmup" min="0" step="5" value="30">
+          </label>
+          <label>Пауза между видами, мин
+            <input type="number" id="param-break" min="0" step="1" value="5">
+          </label>
+          <label>Церемония награждения, мин
+            <input type="number" id="param-ceremony" min="0" step="5" value="15">
+          </label>
+        </div>
+        <p class="hint">Длительность вида ≈ участники × прыжки × минут на прыжок. Прыжки выполняются по кругу (все спортсмены — 1-й прыжок, затем 2-й и т.д.).</p>
+      </div>
+
+      <!-- Дни и сессии -->
+      <div class="card">
+        <div class="card-head">
+          <h2>Дни и сессии</h2>
+          <button class="btn btn-primary" id="add-day">+ День</button>
+        </div>
+        <div id="days-container"></div>
+        <p class="hint" id="days-empty" hidden>Пока нет дней. Нажмите «+ День», чтобы добавить день соревнований.</p>
+      </div>
+
+      <div class="card actions-card">
+        <button class="btn" id="load-sample">Загрузить пример</button>
+        <button class="btn btn-danger" id="reset-all">Очистить всё</button>
+      </div>
+    </section>
+
+    <!-- ПРАВАЯ КОЛОНКА: РАСПИСАНИЕ -->
+    <section class="panel" id="preview">
+      <div class="card">
+        <div class="card-head no-print">
+          <h2>Расписание</h2>
+          <div class="export-buttons">
+            <button class="btn" id="export-print">🖨 Печать / PDF</button>
+            <button class="btn" id="export-excel">⬇ Excel</button>
+            <button class="btn" id="export-csv">⬇ CSV</button>
+          </div>
+        </div>
+        <div id="schedule-output"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
