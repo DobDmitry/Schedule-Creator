@@ -95,6 +95,7 @@
           <h2>Расписание</h2>
           <div class="form-actions">
             <button id="btn-print" class="secondary">Печать / PDF</button>
+            <button id="btn-excel" class="secondary">Экспорт Excel</button>
             <button id="btn-export" class="secondary">Экспорт JSON</button>
             <label class="file-import secondary">Импорт JSON
               <input type="file" id="import-file" accept="application/json" hidden>
@@ -143,23 +144,27 @@
 
       <div class="card no-print">
         <h2>Наблюдаемое среднее время прыжка</h2>
+        <div class="table-scroll">
         <table class="data-table">
           <thead>
             <tr><th>Дисциплина</th><th>В настройках, сек</th><th>По факту, сек</th><th>Проб</th><th></th></tr>
           </thead>
           <tbody id="observed-tbody"></tbody>
         </table>
+        </div>
         <p class="hint">«Применить» записывает наблюдаемое среднее в настройки времени прыжка.</p>
       </div>
 
       <div class="card no-print">
         <h2>История фактов</h2>
+        <div class="table-scroll">
         <table class="data-table">
           <thead>
             <tr><th>Дата</th><th>Дисциплина</th><th>Категория</th><th>Раунды×Участники</th><th>Факт, мин</th><th>Сред./прыжок</th><th></th></tr>
           </thead>
           <tbody id="history-tbody"></tbody>
         </table>
+        </div>
         <p class="empty" id="history-empty">История пуста.</p>
       </div>
     </section>
@@ -189,12 +194,14 @@
 
       <div class="card no-print">
         <h2>Среднее время прыжка по дисциплинам, сек</h2>
+        <div class="table-scroll">
         <table class="data-table">
           <thead>
             <tr><th>Дисциплина</th><th>Среднее время прыжка, сек</th></tr>
           </thead>
           <tbody id="settings-dive-tbody"></tbody>
         </table>
+        </div>
         <div class="form-actions">
           <button id="btn-reset-settings" class="danger">Сбросить к значениям по умолчанию</button>
         </div>
@@ -206,6 +213,7 @@
   <script src="js/data.js"></script>
   <script src="js/schedule.js"></script>
   <script src="js/model.js"></script>
+  <script src="js/xlsx.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

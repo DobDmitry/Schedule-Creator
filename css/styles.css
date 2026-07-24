@@ -121,7 +121,8 @@ button.danger { color: var(--danger); border-color: var(--danger); }
 .session-block { margin-bottom: 18px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
 .session-head { padding: 8px 12px; background: #f0f3f7; font-size: 13px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; }
 .session-head .warn { margin: 0; }
-.lanes-grid { display: grid; gap: 0; }
+.lanes-grid { display: grid; gap: 0; grid-template-columns: repeat(var(--lane-count, 1), 1fr); }
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .lane-col { border-left: 1px solid var(--line); padding: 0; }
 .lane-col:first-child { border-left: none; }
 .lane-col > .lane-name { padding: 6px 10px; font-weight: 600; font-size: 13px; background: #fafbfc; border-bottom: 1px solid var(--line); }
@@ -137,6 +138,26 @@ button.danger { color: var(--danger); border-color: var(--danger); }
 .legend-swatch { width: 14px; height: 14px; border-radius: 3px; border: 1px solid rgba(0,0,0,0.15); }
 
 .print-title { display: none; }
+
+/* Мобильные устройства */
+@media (max-width: 640px) {
+  main { padding: 12px; }
+  .app-header { padding: 12px; }
+  .app-header h1 { font-size: 17px; }
+  .card { padding: 14px; border-radius: 10px; }
+  /* Не зумить поля на iOS */
+  input, select { font-size: 16px; }
+  .tab-btn { padding: 8px 12px; font-size: 13px; }
+  /* Дорожки складываются вертикально */
+  .lanes-grid { grid-template-columns: 1fr; }
+  .lane-col { border-left: none; border-top: 1px solid var(--line); }
+  .lane-col:first-child { border-top: none; }
+  .session-head { flex-direction: column; gap: 6px; }
+  /* Кнопки и импорт растягиваются по ширине */
+  .form-actions { gap: 8px; }
+  .form-actions > button, .form-actions > .file-import { flex: 1 1 140px; text-align: center; }
+  .card-head { flex-direction: column; align-items: stretch; }
+}
 
 /* Печать */
 @media print {

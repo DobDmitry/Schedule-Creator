@@ -412,42 +412,23 @@ function colorDot(it) {
 
 // --- Расписание ---------------------------------------------------------------
 
-function renderSchedule() {
-  el('schedule-title').textContent = competition.name ? `Расписание — ${competition.name}` : 'Расписание соревнования';
-  const c = el('schedule-container');
-  c.innerHTML = '';
-  const hasItems = competition.items.length > 0;
-  el('schedule-empty').style.display = hasItems ? 'none' : 'block';
-
-  const usedDisciplines = new Set();
-  let usedWarmup = false, usedActivity = false;
-
+// Чистый расчёт расписания: дни -> сессии -> дорожки -> строки (учёт гибкой разминки).
+// Используется и отрисовкой, и экспортом (Excel).
+function buildScheduleData() {
+  const days = [];
   competition.days.forEach((day) => {
     const sessionsWithItems = (day.sessions || []).filter((s) => competition.items.some((it) => it.sessionId === s.id));
     if (!sessionsWithItems.length) return;
 
-    const dayEl = document.createElement('div');
-    dayEl.className = 'day-block';
-    const h3 = document.createElement('h3');
-    h3.textContent = day.label;
-    dayEl.appendChild(h3);
-
+    const sessions = [];
     sessionsWithItems.forEach((session) => {
       const sessionItems = competition.items.filter((it) => it.sessionId === session.id);
       const startMin = timeToMinutes(session.start);
       const targetEndMin = session.targetEnd ? timeToMinutes(session.targetEnd) : null;
       const warnings = [];
-
-      const block = document.createElement('div');
-      block.className = 'session-block';
-
-      const lanesGrid = document.createElement('div');
-      lanesGrid.className = 'lanes-grid';
-      lanesGrid.style.gridTemplateColumns = `repeat(${session.lanes.length}, 1fr)`;
-
       let sessionEndMin = startMin;
 
-      session.lanes.forEach((lane) => {
+      const lanes = session.lanes.map((lane) => {
         let laneItems = sessionItems.filter((it) => it.laneId === lane.id).sort((a, b) => (a.order || 0) - (b.order || 0));
         if (targetEndMin != null) {
           const fit = fitWarmups(laneItems, startMin, targetEndMin, settings.warmupMinMin, settings.warmupMaxMin, ctx);
@@ -457,7 +438,42 @@ function renderSchedule() {
         }
         const built = buildLaneSchedule(laneItems, startMin, ctx);
         sessionEndMin = Math.max(sessionEndMin, built.endMin);
+        return { lane, built };
+      });
 
+      sessions.push({ session, startMin, sessionEndMin, warnings, lanes });
+    });
+
+    days.push({ day, sessions });
+  });
+  return days;
+}
+
+function renderSchedule() {
+  el('schedule-title').textContent = competition.name ? `Расписание — ${competition.name}` : 'Расписание соревнования';
+  const c = el('schedule-container');
+  c.innerHTML = '';
+  el('schedule-empty').style.display = competition.items.length ? 'none' : 'block';
+
+  const usedDisciplines = new Set();
+  let usedWarmup = false, usedActivity = false;
+
+  buildScheduleData().forEach(({ day, sessions }) => {
+    const dayEl = document.createElement('div');
+    dayEl.className = 'day-block';
+    const h3 = document.createElement('h3');
+    h3.textContent = day.label;
+    dayEl.appendChild(h3);
+
+    sessions.forEach(({ session, startMin, sessionEndMin, warnings, lanes }) => {
+      const block = document.createElement('div');
+      block.className = 'session-block';
+
+      const lanesGrid = document.createElement('div');
+      lanesGrid.className = 'lanes-grid';
+      lanesGrid.style.setProperty('--lane-count', lanes.length);
+
+      lanes.forEach(({ lane, built }) => {
         const col = document.createElement('div');
         col.className = 'lane-col';
         const nm = document.createElement('div');
@@ -524,6 +540,43 @@ function renderSchedule() {
   renderLegend(usedDisciplines, usedWarmup, usedActivity);
 }
 
+// Экспорт расписания в .xlsx (плоская таблица).
+function exportExcel() {
+  const header = ['День', 'Сессия', 'Дорожка', 'Начало', 'Окончание', 'Тип',
+    'Дисциплина', 'Категория', 'Этап', 'Раундов', 'Участников', 'Длительность, мин'];
+  const aoa = [header];
+  buildScheduleData().forEach(({ day, sessions }) => {
+    sessions.forEach(({ session, lanes }) => {
+      lanes.forEach(({ lane, built }) => {
+        built.rows.forEach((r) => {
+          const it = r.item;
+          let typeLabel = '', disc = '', cat = '', stage = '', rounds = '', participants = '';
+          if (it.type === 'stage') {
+            typeLabel = 'Этап';
+            const ev = eventOf(it.eventId);
+            const st = ev ? stageOf(ev, it.stageId) : null;
+            if (ev) { disc = disciplineName(ev.disciplineId); cat = categoryName(ev.categoryId); }
+            if (st) { stage = st.name; rounds = st.rounds; participants = st.participants; }
+          } else if (it.type === 'warmup') {
+            typeLabel = 'Разминка';
+            if (it.refDisciplineId) disc = disciplineName(it.refDisciplineId);
+          } else {
+            typeLabel = 'Мероприятие';
+            stage = it.title || '';
+          }
+          aoa.push([day.label, session.name, lane.name, r.beginTime, r.endTime, typeLabel,
+            disc, cat, stage, rounds, participants, Math.round(r.durationSec / 60)]);
+        });
+      });
+    });
+  });
+
+  if (aoa.length === 1) { alert('Нет элементов расписания для экспорта.'); return; }
+  const bytes = buildXlsx('Расписание', aoa);
+  downloadBytes(bytes, `raspisanie-${new Date().toISOString().slice(0, 10)}.xlsx`,
+    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+}
+
 function metaMain(it) {
   const wrap = document.createElement('span');
   if (it.type === 'stage') {
@@ -562,6 +615,7 @@ function renderLegend(usedDisciplines, usedWarmup, usedActivity) {
 
 function initScheduleActions() {
   el('btn-print').addEventListener('click', () => window.print());
+  el('btn-excel').addEventListener('click', exportExcel);
   el('btn-export').addEventListener('click', () => exportConfig(settings, competition, history));
   el('import-file').addEventListener('change', (e) => {
     const file = e.target.files[0];
