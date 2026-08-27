@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Меню LA MONDO</title>
+<style>
+@font-face{font-family:Oswald;src:url(fonts/Oswald-500.ttf);font-weight:500}
+@font-face{font-family:Oswald;src:url(fonts/Oswald-700.ttf);font-weight:700}
+@font-face{font-family:Montserrat;src:url(fonts/Montserrat-400.ttf);font-weight:400}
+@font-face{font-family:Montserrat;src:url(fonts/Montserrat-600.ttf);font-weight:600}
+@font-face{font-family:Montserrat;src:url(fonts/Montserrat-700.ttf);font-weight:700}
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Montserrat,sans-serif;color:#20303a;background:#f6efe2}
+.page{width:210mm;height:297mm;padding:14mm 15mm 12mm;position:relative;overflow:hidden;
+  background:
+   radial-gradient(120% 60% at 100% 0%, rgba(126,196,199,.55) 0%, rgba(126,196,199,0) 58%),
+   radial-gradient(90% 55% at 0% 100%, rgba(126,196,199,.38) 0%, rgba(126,196,199,0) 60%),
+   #f7f0e3;}
+.brand{text-align:center;border-bottom:2px solid #20303a;padding-bottom:5mm;margin-bottom:6mm}
+.brand h1{font-family:Oswald;font-weight:700;font-size:40pt;letter-spacing:.14em;line-height:1}
+.brand .sub{font-size:9pt;letter-spacing:.42em;margin-top:2.5mm;text-transform:uppercase;color:#4a6069}
+h2{font-family:Oswald;font-weight:700;font-size:18pt;letter-spacing:.09em;text-transform:uppercase;
+   margin-bottom:4mm;display:flex;align-items:center;gap:4mm}
+h2::after{content:"";flex:1;height:2px;background:#20303a;opacity:.35}
+.platters{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;margin-bottom:8mm}
+.card{background:rgba(255,255,255,.55);border:1.4px solid #20303a;border-radius:3mm;padding:5mm 4.5mm}
+.card .who{font-family:Oswald;font-weight:700;font-size:11.5pt;letter-spacing:.06em;text-transform:uppercase;text-align:center}
+.card .price{font-family:Oswald;font-weight:700;font-size:24pt;text-align:center;margin:2mm 0 3mm;color:#146a72}
+.card ul{list-style:none;font-size:8.6pt;line-height:1.55}
+.card li{padding-left:3.6mm;position:relative}
+.card li::before{content:"•";position:absolute;left:0;color:#146a72}
+.dishes{column-count:2;column-gap:9mm}
+.row{display:flex;align-items:baseline;gap:2mm;font-size:9.2pt;padding:1.35mm 0;
+     break-inside:avoid;border-bottom:1px dotted rgba(32,48,58,.28)}
+.row .n{flex:1}
+.row .d{flex:0 0 auto;font-weight:600;color:#146a72;font-family:Oswald;font-size:10.5pt;letter-spacing:.02em}
+.g{color:#5a7078;font-size:8.4pt}
+.foot{position:absolute;left:15mm;right:15mm;bottom:9mm;text-align:center;font-size:8pt;
+      letter-spacing:.22em;text-transform:uppercase;color:#4a6069;border-top:1.4px solid rgba(32,48,58,.35);padding-top:3mm}
+</style></head><body>
+<div class="page">
+  <div class="brand"><h1>LA MONDO</h1><div class="sub">Меню · Гриль и закуски</div></div>
+
+  <h2>Мясная тарелка La Mondo</h2>
+  <div class="platters">
+    <div class="card">
+      <div class="who">Порция на 1 человека</div>
+      <div class="price">20,00 €</div>
+      <ul>
+        <li>Чевапчичи — 5 шт.</li>
+        <li>Куриное филе — 100 г</li>
+        <li>Колбаска на гриле — 1 шт.</li>
+        <li>Плескавица — 100 г</li>
+        <li>Перец на гриле — 1 шт.</li>
+        <li>Соус на выбор</li>
+        <li>Лепёшка — 1 шт.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="who">Порция на 2 человек</div>
+      <div class="price">40,00 €</div>
+      <ul>
+        <li>Чевапчичи — 10 шт.</li>
+        <li>Куриное филе — 200 г</li>
+        <li>Колбаски на гриле — 2 шт.</li>
+        <li>Плескавица с сыром — 200 г</li>
+        <li>Перец на гриле — 2 шт.</li>
+        <li>Соус на выбор</li>
+        <li>Лепёшка — 2 шт.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="who">Порция на 4 человек</div>
+      <div class="price">80,00 €</div>
+      <ul>
+        <li>Чевапчичи — 20 шт.</li>
+        <li>Куриное филе — 400 г</li>
+        <li>Колбаски на гриле — 4 шт.</li>
+        <li>Плескавица с сыром — 2 шт. (по 200 г)</li>
+        <li>Перец на гриле — 4 шт.</li>
+        <li>Соус на выбор</li>
+        <li>Лепёшка — 4 шт.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Другие блюда</h2>
+  <div class="dishes">
+    <div class="row"><span class="n">Кальмары жареные <span class="g">250 г</span></span><span class="d">15,00 €</span></div>
+    <div class="row"><span class="n">Кальмары жареные <span class="g">250 г</span> + картофель фри</span><span class="d">18,00 €</span></div>
+    <div class="row"><span class="n">Чевапи <span class="g">200 г</span> в лепёшке</span><span class="d">14,00 €</span></div>
+    <div class="row"><span class="n">Шашлычки из индейки <span class="g">200 г</span> в лепёшке</span><span class="d">15,00 €</span></div>
+    <div class="row"><span class="n">Куриные медальоны <span class="g">200 г</span> / наггетсы <span class="g">200 г</span></span><span class="d">13,00 €</span></div>
+    <div class="row"><span class="n">Гамбургер <span class="g">100 г</span></span><span class="d">8,00 €</span></div>
+    <div class="row"><span class="n">Чизбургер <span class="g">100 г</span></span><span class="d">9,00 €</span></div>
+    <div class="row"><span class="n">Горячий сэндвич</span><span class="d">6,00 €</span></div>
+    <div class="row"><span class="n">Картофель фри <span class="g">300 г</span></span><span class="d">5,00 €</span></div>
+    <div class="row"><span class="n">Чевапи <span class="g">100 г</span> в лепёшке <span class="g">(малая порция)</span></span><span class="d">8,00 €</span></div>
+    <div class="row"><span class="n">Плескавица <span class="g">200 г</span> в лепёшке</span><span class="d">14,00 €</span></div>
+    <div class="row"><span class="n">Плескавица с сыром <span class="g">250 г</span> в лепёшке</span><span class="d">15,00 €</span></div>
+    <div class="row"><span class="n">Куриные наггетсы <span class="g">100 г</span> + картофель фри</span><span class="d">16,00 €</span></div>
+    <div class="row"><span class="n">Круассан</span><span class="d">2,50 €</span></div>
+    <div class="row"><span class="n">Лепёшка</span><span class="d">2,50 €</span></div>
+    <div class="row"><span class="n">Соусы <span class="g">(дополнительно)</span></span><span class="d">0,50 €</span></div>
+    <div class="row"><span class="n">Шопский салат</span><span class="d">7,00 €</span></div>
+    <div class="row"><span class="n">Салат</span><span class="d">5,00 €</span></div>
+    <div class="row"><span class="n">Блинчики <span class="g">(2 шт.)</span></span><span class="d">5,00 €</span></div>
+    <div class="row"><span class="n">Баклава с орехами <span class="g">200 г</span></span><span class="d">5,00 €</span></div>
+    <div class="row"><span class="n">Шарик мороженого</span><span class="d">2,50 €</span></div>
+  </div>
+
+  <div class="foot">Приятного аппетита · Цены указаны в евро</div>
+</div>
+</body></html>
